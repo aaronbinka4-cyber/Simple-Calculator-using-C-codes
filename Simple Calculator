@@ -1,0 +1,52 @@
+#include <iostream>
+
+using namespace std;
+
+// int main() defines where the program execution starts.
+int main()
+{
+    // double num1 declares a variable named num1.
+    double num1;
+
+    // double num2, num; declares two more variables: num2 and num.
+    double num2 , num;
+
+    // cout<<"Enter First Number Or Numbers"<< endl; prints the prompt "Enter First Number Or Numbers" to the console and moves to the next line.
+    cout << "Enter First Number Or Numbers." << endl;
+
+    // cin>> num1; Reads a value from the user and stores it in num1.
+    cin >> num1;
+
+    // cout<<"Enter Second Number Or Numbers"<< endl; prints the prompt "Enter Second Number Or Numbers" to the console and moves to the next line.
+    cout << "Enter Second Number" << endl;
+
+    // cin>> num2; Reads a value from the user and stores it in num2.
+    cin >> num2;
+
+    // Displays a menu teling the user that 1=addition, 2=subtraction, 3=multiplication and  4= division
+    cout <<" 1 is addition ," <<" 2 is subtraction ," <<" 3 is multiplication " <<" 4 is division " << endl;
+
+    //Reads the user's choice(1-4) and stores it in num
+    cin >> num;
+
+    // Checks if the variable num is equal to 1. if trues, it prints "Answer=" followed by the difference of num1 minus num2.
+    if ( num == 1 ){
+        cout << "Answer = "<< num1 + num2;
+    }
+
+    else if ( num == 2) {
+        cout << "Answer = "<< num1 - num2;
+    }
+
+    else if ( num == 3){
+        cout << "Answer = "<< num1 * num2;
+    }
+
+    else if ( num == 4){
+        cout << "Answer = "<< num1 / num2;
+    }
+
+    // Ends the main function, returning 0 to indicate successful program exexcution
+    return 0;
+
+}
