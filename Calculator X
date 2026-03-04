@@ -1,0 +1,66 @@
+#include <iostream>                        // Allows use of input and output (cin and cout)
+
+using namespace std;                       // Allows us to write cout instead of std::cout
+
+// Function to perform calculation based on selected operation
+void calculate(double num1, double num2, int op)   // Function definition
+{
+    if (op == 1)                                   // If user selects 1
+        cout << "Addition = " << num1 + num2 << endl;   // Display addition result
+
+    else if (op == 2)                              // If user selects 2
+        cout << "Subtraction = " << num1 - num2 << endl; // Display subtraction result
+
+    else if (op == 3)                              // If user selects 3
+        cout << "Multiplication = " << num1 * num2 << endl; // Display multiplication result
+
+    else if (op == 4)                              // If user selects 4
+    {
+        if (num2 != 0)                             // Check that second number is not zero
+            cout << "Division = " << num1 / num2 << endl;   // Display division result
+        else                                       // If second number is zero
+            cout << "Division Error (Cannot divide by zero)" << endl; // Show error
+    }
+    else                                           // If user enters invalid option
+        cout << "Invalid operation selected." << endl; // Display error message
+}
+
+// Main function where program execution starts
+int main()
+{
+    double num1, num2;              // Declare two decimal numbers
+    int numberOfOperations;         // Variable to store how many operations user wants
+    int operationChoice;            // Variable to store each selected operation
+
+    cout << "Enter First Number: " << endl;   // Ask user for first number
+    cin >> num1;                               // Store first number
+
+    cout << "Enter Second Number: " << endl;  // Ask user for second number
+    cin >> num2;                               // Store second number
+
+    cout << "How many operations do you want to perform? (1, 2, or 3): "; // Ask user
+    cin >> numberOfOperations;                 // Store number of operations
+
+    if (numberOfOperations < 1 || numberOfOperations > 3) // Validate input
+    {
+        cout << "Invalid number of operations. Program ending." << endl; // Error message
+        return 0;                                  // End program
+    }
+
+    cout << "1 = Addition" << endl;                // Display option 1
+    cout << "2 = Subtraction" << endl;             // Display option 2
+    cout << "3 = Multiplication" << endl;          // Display option 3
+    cout << "4 = Division" << endl;                // Display option 4
+
+    cout << "\nResults:\n";                        // Display results heading
+
+    for (int i = 1; i <= numberOfOperations; i++)  // Loop runs based on user's choice
+    {
+        cout << "Select operation " << i << ": ";  // Ask for operation number
+        cin >> operationChoice;                    // Store selected operation
+
+        calculate(num1, num2, operationChoice);    // Call function to perform calculation
+    }
+
+    return 0;                                      // End program successfully
+}
